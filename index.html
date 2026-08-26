@@ -1,0 +1,979 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ZENITH REALTY — Exclusive Luxury Residences & Modern Sanctuaries</title>
+  <meta name="description" content="Discover space you truly belong in. Zenith Realty curates premier architectural estates, modern sanctuaries, and exclusive private residences worldwide.">
+  
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23111111' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>">
+
+  <!-- Google Fonts: Plus Jakarta Sans & Playfair Display -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- GSAP & ScrollTrigger -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <!-- Lenis Smooth Scroll -->
+  <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Custom Luxury Cursor -->
+  <div class="custom-cursor" id="customCursor"></div>
+  <div class="custom-cursor-follower" id="customCursorFollower"></div>
+
+  <!-- Toast Notification Container -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- Navigation Bar -->
+  <header class="site-header" id="siteHeader">
+    <div class="header-container">
+      
+      <!-- Brand Logo -->
+      <a href="#" class="brand-logo" id="brandLogo">
+        <div class="brand-emblem">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="12 2 2 7 12 12 22 7 12 2"/>
+            <polyline points="2 17 12 22 22 17"/>
+            <polyline points="2 12 12 17 22 12"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-title">ZENITH</span>
+          <span class="brand-subtitle">REALTY</span>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation Menu -->
+      <nav class="nav-menu" id="navMenu">
+        <div class="nav-item has-dropdown">
+          <a href="#properties" class="nav-link">
+            <span>Properties</span>
+            <i data-lucide="chevron-down" class="nav-arrow"></i>
+          </a>
+          <div class="nav-dropdown">
+            <a href="#properties" class="dropdown-link" data-filter="all">
+              <i data-lucide="compass"></i>
+              <div>
+                <strong>All Portfolios</strong>
+                <span>Explore all global sanctuaries</span>
+              </div>
+            </a>
+            <a href="#properties" class="dropdown-link" data-filter="villas">
+              <i data-lucide="palmtree"></i>
+              <div>
+                <strong>Coastal Villas</strong>
+                <span>Malibu, Bahamas, French Riviera</span>
+              </div>
+            </a>
+            <a href="#properties" class="dropdown-link" data-filter="estates">
+              <i data-lucide="mountain"></i>
+              <div>
+                <strong>Alpine Estates</strong>
+                <span>Vail, Aspen, St. Moritz</span>
+              </div>
+            </a>
+            <a href="#properties" class="dropdown-link" data-filter="penthouses">
+              <i data-lucide="building-2"></i>
+              <div>
+                <strong>Urban Penthouses</strong>
+                <span>New York, London, Tokyo</span>
+              </div>
+            </a>
+          </div>
+        </div>
+
+        <a href="#mortgage" class="nav-link">
+          <span>Mortgage</span>
+          <span class="nav-badge">New</span>
+        </a>
+
+        <a href="#exclusive" class="nav-link">Company</a>
+
+        <div class="nav-item has-dropdown">
+          <a href="#careers" class="nav-link">
+            <span>Careers</span>
+            <i data-lucide="chevron-down" class="nav-arrow"></i>
+          </a>
+          <div class="nav-dropdown">
+            <a href="#careers" class="dropdown-link">
+              <i data-lucide="briefcase"></i>
+              <div>
+                <strong>Private Advisors</strong>
+                <span>Global High-Net-Worth Advisory</span>
+              </div>
+            </a>
+            <a href="#careers" class="dropdown-link">
+              <i data-lucide="sparkles"></i>
+              <div>
+                <strong>Architectural Curation</strong>
+                <span>Asset discovery & verification</span>
+              </div>
+            </a>
+          </div>
+        </div>
+
+        <a href="#journal" class="nav-link">Blog</a>
+      </nav>
+
+      <!-- Header Actions -->
+      <div class="header-actions">
+        <button class="saved-properties-btn" id="savedPropertiesBtn" aria-label="Saved properties">
+          <i data-lucide="bookmark"></i>
+          <span class="badge-count" id="favoritesCount">0</span>
+        </button>
+
+        <button class="btn-post-property" id="postPropertyBtn">
+          <i data-lucide="home"></i>
+          <span>Post a property</span>
+        </button>
+
+        <!-- Mobile Menu Toggle -->
+        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle navigation">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+
+    </div>
+
+    <!-- Mobile Drawer -->
+    <div class="mobile-drawer" id="mobileDrawer">
+      <div class="mobile-drawer-inner">
+        <a href="#properties" class="mobile-nav-link">Properties</a>
+        <a href="#mortgage" class="mobile-nav-link">Mortgage <span class="nav-badge">New</span></a>
+        <a href="#exclusive" class="mobile-nav-link">Company</a>
+        <a href="#careers" class="mobile-nav-link">Careers</a>
+        <a href="#journal" class="mobile-nav-link">Blog</a>
+        <div class="mobile-drawer-actions">
+          <button class="btn-primary w-full" id="mobileBookBtn">Book a Call</button>
+          <button class="btn-outline w-full" id="mobilePostBtn">Post a Property</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- FULLSCREEN HERO SECTION (Traditional Full-Screen Cinematic Centerpiece) -->
+    <section class="hero-fullscreen-section" id="hero">
+      <!-- Fullscreen Video Background -->
+      <div class="hero-video-bg">
+        <video 
+          id="heroVideo" 
+          class="hero-fullscreen-video" 
+          autoplay 
+          muted 
+          playsinline
+          preload="auto">
+          <source src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260503_144509_89e2d612-8af2-45c3-90f4-4831bc60715d.mp4" type="video/mp4">
+          Your browser does not support HTML5 video.
+        </video>
+        <div class="hero-video-overlay"></div>
+      </div>
+
+      <!-- Overlaid Text & Controls on the Video -->
+      <div class="hero-fullscreen-content">
+        <div class="hero-content-container">
+          
+          <div class="hero-header-row">
+            <div class="hero-left-block">
+              <h1 class="hero-title-overlay">
+                Discover space you<br>truly belong in
+              </h1>
+              <div class="hero-btn-wrap">
+                <button class="btn-book-call-white" id="heroBookCallBtn">
+                  <span>BOOK A CALL</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="hero-right-block">
+              <p class="hero-subtitle-overlay">
+                Experience more than a house; find a sanctuary where your journey unfolds, rich with comfort and endless opportunities.
+              </p>
+            </div>
+          </div>
+
+          <!-- Bottom Bar with Scroll Indicator & Video Controls -->
+          <div class="hero-bottom-bar">
+            <a href="#properties" class="hero-scroll-indicator" id="heroScrollIndicator">
+              <div class="scroll-mouse-icon">
+                <div class="scroll-wheel"></div>
+              </div>
+              <span>EXPLORE RESIDENCES</span>
+            </a>
+
+            <div class="hero-video-controls">
+              <button class="video-ctrl-pill" id="videoPlayToggle" title="Play / Replay" aria-label="Toggle playback">
+                <i data-lucide="play" id="playIcon"></i>
+                <span id="playLabel">Replay Tour</span>
+              </button>
+              <button class="video-ctrl-pill" id="videoSoundToggle" title="Mute / Unmute" aria-label="Toggle sound">
+                <i data-lucide="volume-x" id="volumeIcon"></i>
+                <span id="soundLabel">Unmute</span>
+              </button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURED PROPERTIES SECTION (Exact Match with Reference Image) -->
+    <section class="properties-section" id="properties">
+      <div class="section-container">
+        
+        <!-- Section Header -->
+        <div class="section-header-grid">
+          <div class="section-title-col">
+            <h2 class="section-title">
+              Guiding you toward the<br>residence of your dreams
+            </h2>
+          </div>
+          <div class="section-desc-col">
+            <p class="section-desc">
+              Our vision bridges balance, design, and attention so that every client resides in a space reflecting their values.
+            </p>
+          </div>
+        </div>
+
+        <!-- Filter Tags -->
+        <div class="property-filter-tabs">
+          <button class="filter-pill active" data-filter="all">All Residences</button>
+          <button class="filter-pill" data-filter="california">California</button>
+          <button class="filter-pill" data-filter="caribbean">Caribbean</button>
+          <button class="filter-pill" data-filter="colorado">Colorado</button>
+          <button class="filter-pill" data-filter="luxury">High-Yield</button>
+        </div>
+
+        <!-- 3 Primary Property Cards (Matching exact image specs) -->
+        <div class="properties-grid" id="propertiesGrid">
+          
+          <!-- Card 1: Aether Heights -->
+          <article class="property-card" data-id="1" data-category="california" data-price="345000">
+            <div class="card-image-wrap">
+              <img 
+                src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=900&auto=format&fit=crop&q=80" 
+                alt="Aether Heights in Malibu, California" 
+                class="card-img"
+                loading="lazy">
+              <div class="card-badge top-left">Exclusive</div>
+              <button class="card-favorite-btn" aria-label="Save Aether Heights" onclick="toggleFavorite(1, event)">
+                <i data-lucide="heart"></i>
+              </button>
+              <div class="card-hover-overlay">
+                <button class="btn-quick-view" onclick="openPropertyModal(1)">
+                  <i data-lucide="maximize-2"></i>
+                  <span>Quick View</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="card-content">
+              <div class="card-header-row">
+                <h3 class="property-name" onclick="openPropertyModal(1)">Aether Heights</h3>
+                <span class="property-price">$345,000</span>
+              </div>
+              <p class="property-location">USA/California/Malibu</p>
+
+              <div class="card-specs-row">
+                <div class="spec-item" title="Area">
+                  <i data-lucide="square"></i>
+                  <span>300 m²</span>
+                </div>
+                <div class="spec-item" title="Floors">
+                  <i data-lucide="layers"></i>
+                  <span>1 floor</span>
+                </div>
+                <div class="spec-item" title="Bedrooms">
+                  <i data-lucide="bed-double"></i>
+                  <span>4 beds</span>
+                </div>
+                <div class="spec-item" title="Bathrooms">
+                  <i data-lucide="bath"></i>
+                  <span>2 baths</span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 2: Azure Sanctuary -->
+          <article class="property-card" data-id="2" data-category="caribbean" data-price="225000">
+            <div class="card-image-wrap">
+              <img 
+                src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=900&auto=format&fit=crop&q=80" 
+                alt="Azure Sanctuary in Nassau, Bahamas" 
+                class="card-img"
+                loading="lazy">
+              <div class="card-badge top-left">Verified</div>
+              <button class="card-favorite-btn" aria-label="Save Azure Sanctuary" onclick="toggleFavorite(2, event)">
+                <i data-lucide="heart"></i>
+              </button>
+              <div class="card-hover-overlay">
+                <button class="btn-quick-view" onclick="openPropertyModal(2)">
+                  <i data-lucide="maximize-2"></i>
+                  <span>Quick View</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="card-content">
+              <div class="card-header-row">
+                <h3 class="property-name" onclick="openPropertyModal(2)">Azure Sanctuary</h3>
+                <span class="property-price">$225,000</span>
+              </div>
+              <p class="property-location">Caribbean/Bahamas/Nassau</p>
+
+              <div class="card-specs-row">
+                <div class="spec-item" title="Area">
+                  <i data-lucide="square"></i>
+                  <span>250 m²</span>
+                </div>
+                <div class="spec-item" title="Floors">
+                  <i data-lucide="layers"></i>
+                  <span>1 floor</span>
+                </div>
+                <div class="spec-item" title="Bedrooms">
+                  <i data-lucide="bed-double"></i>
+                  <span>4 beds</span>
+                </div>
+                <div class="spec-item" title="Bathrooms">
+                  <i data-lucide="bath"></i>
+                  <span>1 bath</span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 3: Summit Pavilion -->
+          <article class="property-card" data-id="3" data-category="colorado" data-price="510000">
+            <div class="card-image-wrap">
+              <img 
+                src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=900&auto=format&fit=crop&q=80" 
+                alt="Summit Pavilion in Vail, Colorado" 
+                class="card-img"
+                loading="lazy">
+              <div class="card-badge top-left">Prime</div>
+              <button class="card-favorite-btn" aria-label="Save Summit Pavilion" onclick="toggleFavorite(3, event)">
+                <i data-lucide="heart"></i>
+              </button>
+              <div class="card-hover-overlay">
+                <button class="btn-quick-view" onclick="openPropertyModal(3)">
+                  <i data-lucide="maximize-2"></i>
+                  <span>Quick View</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="card-content">
+              <div class="card-header-row">
+                <h3 class="property-name" onclick="openPropertyModal(3)">Summit Pavilion</h3>
+                <span class="property-price">$510,000</span>
+              </div>
+              <p class="property-location">USA/Colorado/Vail</p>
+
+              <div class="card-specs-row">
+                <div class="spec-item" title="Area">
+                  <i data-lucide="square"></i>
+                  <span>400 m²</span>
+                </div>
+                <div class="spec-item" title="Floors">
+                  <i data-lucide="layers"></i>
+                  <span>3 floors</span>
+                </div>
+                <div class="spec-item" title="Bedrooms">
+                  <i data-lucide="bed-double"></i>
+                  <span>6 beds</span>
+                </div>
+                <div class="spec-item" title="Bathrooms">
+                  <i data-lucide="bath"></i>
+                  <span>3 baths</span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- EXCLUSIVE COLLECTION SECTION (Exact Match with Reference Image) -->
+    <section class="exclusive-section" id="exclusive">
+      <div class="section-container">
+        
+        <div class="exclusive-split-grid">
+          
+          <!-- Left Column: Editorial Content -->
+          <div class="exclusive-editorial-col">
+            <div class="editorial-sticky-content">
+              <span class="editorial-eyebrow">CURATED PORTFOLIO</span>
+              <h2 class="exclusive-heading">Exclusive<br>collection</h2>
+              
+              <p class="exclusive-description">
+                Consultants curate custom lists of vetted homes. Featuring media, VR walk-ins, and private physical tours.
+              </p>
+
+              <div class="editorial-features-list">
+                <div class="feature-item">
+                  <div class="feature-icon"><i data-lucide="check-circle-2"></i></div>
+                  <div class="feature-info">
+                    <strong>Off-Market Vault</strong>
+                    <span>Access unlisted estates with strictly confidential representation.</span>
+                  </div>
+                </div>
+
+                <div class="feature-item">
+                  <div class="feature-icon"><i data-lucide="check-circle-2"></i></div>
+                  <div class="feature-info">
+                    <strong>Immersive 3D Spatial Scans</strong>
+                    <span>Inspect architectural blueprints and natural illumination angles.</span>
+                  </div>
+                </div>
+
+                <div class="feature-item">
+                  <div class="feature-icon"><i data-lucide="check-circle-2"></i></div>
+                  <div class="feature-info">
+                    <strong>Private Jet & Chauffeur Viewing</strong>
+                    <span>Seamless end-to-end itinerary coordinated by our concierge desk.</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="exclusive-cta-wrap">
+                <a href="#book-consult" class="exclusive-consult-link" id="exclusiveConsultLink">
+                  <span>Free consult</span>
+                  <i data-lucide="arrow-right"></i>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Big Architectural Showcase Image -->
+          <div class="exclusive-showcase-col">
+            <div class="showcase-card">
+              <div class="showcase-image-wrapper">
+                <img 
+                  src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=1400&auto=format&fit=crop&q=80" 
+                  alt="Modern architectural masterpiece" 
+                  class="showcase-img"
+                  id="showcaseImg"
+                  loading="lazy">
+                
+                <!-- Interactive Architectural Hotspots -->
+                <div class="hotspot-pin" style="top: 28%; left: 42%;" data-tooltip="Triple-Glazed Thermal Envelope">
+                  <div class="hotspot-dot"></div>
+                  <div class="hotspot-pulse"></div>
+                  <div class="hotspot-tooltip">
+                    <strong>Thermal Glass Envelope</strong>
+                    <span>Acoustic barrier & panoramic vistas</span>
+                  </div>
+                </div>
+
+                <div class="hotspot-pin" style="top: 65%; left: 70%;" data-tooltip="Cantilevered Infinity Deck">
+                  <div class="hotspot-dot"></div>
+                  <div class="hotspot-pulse"></div>
+                  <div class="hotspot-tooltip">
+                    <strong>Cantilevered Terraces</strong>
+                    <span>Seamless indoor-outdoor entertaining</span>
+                  </div>
+                </div>
+
+                <div class="hotspot-pin" style="top: 80%; left: 32%;" data-tooltip="Subterranean Wine Cellar & Spa">
+                  <div class="hotspot-dot"></div>
+                  <div class="hotspot-pulse"></div>
+                  <div class="hotspot-tooltip">
+                    <strong>Smart Biophilic Garden</strong>
+                    <span>Integrated climate & flora management</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="showcase-footer">
+                <div class="showcase-meta">
+                  <span class="showcase-tag">ARCHITECTURAL SPOTLIGHT</span>
+                  <h3 class="showcase-title">The Lumina Pavilion</h3>
+                  <p class="showcase-sub">Architect: Studio Valerio • 2026 Winner</p>
+                </div>
+                <button class="btn-explore-collection" onclick="openPropertyModal(4)">
+                  <span>View Blueprints</span>
+                  <i data-lucide="arrow-up-right"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- INTERACTIVE MORTGAGE CALCULATOR SECTION -->
+    <section class="mortgage-section" id="mortgage">
+      <div class="section-container">
+        
+        <div class="mortgage-card-container">
+          <div class="mortgage-header">
+            <span class="editorial-eyebrow">FINANCIAL INTELLIGENCE</span>
+            <h2 class="section-title">Precision Mortgage Calculator</h2>
+            <p class="section-desc">Model customized financing structures, interest projections, and monthly obligations with our institutional calculator.</p>
+          </div>
+
+          <div class="mortgage-calculator-grid">
+            
+            <!-- Controls Column -->
+            <div class="calc-controls-col">
+              
+              <div class="calc-input-group">
+                <div class="input-header">
+                  <label for="calcHomePrice">Home Value ($)</label>
+                  <span class="input-val-display" id="homePriceDisplay">$345,000</span>
+                </div>
+                <input type="range" id="calcHomePrice" min="100000" max="2500000" step="5000" value="345000" class="luxury-range">
+              </div>
+
+              <div class="calc-input-group">
+                <div class="input-header">
+                  <label for="calcDownPayment">Down Payment (<span id="downPaymentPercentDisplay">20%</span>)</label>
+                  <span class="input-val-display" id="downPaymentAmountDisplay">$69,000</span>
+                </div>
+                <input type="range" id="calcDownPayment" min="5" max="50" step="1" value="20" class="luxury-range">
+              </div>
+
+              <div class="calc-row-2col">
+                <div class="calc-input-group">
+                  <div class="input-header">
+                    <label for="calcLoanTerm">Loan Term</label>
+                  </div>
+                  <select id="calcLoanTerm" class="luxury-select">
+                    <option value="30">30 Years Fixed</option>
+                    <option value="20">20 Years Fixed</option>
+                    <option value="15">15 Years Fixed</option>
+                    <option value="10">10 Years Fixed</option>
+                  </select>
+                </div>
+
+                <div class="calc-input-group">
+                  <div class="input-header">
+                    <label for="calcInterestRate">Interest Rate (%)</label>
+                  </div>
+                  <input type="number" id="calcInterestRate" min="1" max="15" step="0.1" value="5.8" class="luxury-num-input">
+                </div>
+              </div>
+
+            </div>
+
+            <!-- Results Column -->
+            <div class="calc-results-col">
+              <div class="payment-result-box">
+                <span class="res-subtitle">Estimated Monthly Obligation</span>
+                <h3 class="monthly-payment-amount" id="monthlyPaymentDisplay">$1,619<span>/mo</span></h3>
+                <div class="payment-breakdown-bar">
+                  <div class="bar-seg principal" id="segPrincipal" style="width: 72%;" title="Principal & Interest"></div>
+                  <div class="bar-seg property-tax" id="segTax" style="width: 18%;" title="Property Tax"></div>
+                  <div class="bar-seg insurance" id="segInsurance" style="width: 10%;" title="Home Insurance"></div>
+                </div>
+                <div class="breakdown-legend">
+                  <div class="legend-item"><span class="dot p-dot"></span> Principal & Interest: <strong id="valPrincipal">$1,165</strong></div>
+                  <div class="legend-item"><span class="dot t-dot"></span> Est. Property Tax: <strong id="valTax">$290</strong></div>
+                  <div class="legend-item"><span class="dot i-dot"></span> Home Insurance: <strong id="valInsurance">$164</strong></div>
+                </div>
+                <button class="btn-primary w-full mt-4" id="preApproveBtn">
+                  <span>Get Pre-Approved</span>
+                  <i data-lucide="shield-check"></i>
+                </button>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- EDITORIAL JOURNAL & PRESS -->
+    <section class="journal-section" id="journal">
+      <div class="section-container">
+        
+        <div class="section-header-grid">
+          <div>
+            <span class="editorial-eyebrow">INSIGHTS & ARCHITECTURE</span>
+            <h2 class="section-title">The Zenith Journal</h2>
+          </div>
+          <div>
+            <p class="section-desc">Perspectives on biophilic architecture, international luxury markets, and timeless structural aesthetics.</p>
+          </div>
+        </div>
+
+        <div class="journal-grid">
+          <article class="journal-card">
+            <div class="journal-img-wrap">
+              <img src="https://images.unsplash.com/photo-1600585154526-990dced4db0d?w=700&auto=format&fit=crop&q=80" alt="Journal article 1">
+              <span class="journal-tag">Architecture</span>
+            </div>
+            <div class="journal-body">
+              <span class="journal-date">August 2026 • 5 min read</span>
+              <h3 class="journal-title">The New Minimalism: Why Monolithic Concrete is Defining Malibu</h3>
+              <p class="journal-summary">How sustainable low-carbon concrete and smart shading are transforming coastal cliffside luxury.</p>
+            </div>
+          </article>
+
+          <article class="journal-card">
+            <div class="journal-img-wrap">
+              <img src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?w=700&auto=format&fit=crop&q=80" alt="Journal article 2">
+              <span class="journal-tag">Market Outlook</span>
+            </div>
+            <div class="journal-body">
+              <span class="journal-date">July 2026 • 4 min read</span>
+              <h3 class="journal-title">Caribbean Estate Appreciation: 2026 Yield Analysis</h3>
+              <p class="journal-summary">An in-depth breakdown of ultra-prime private island sanctuaries and sovereign tax incentives.</p>
+            </div>
+          </article>
+
+          <article class="journal-card">
+            <div class="journal-img-wrap">
+              <img src="https://images.unsplash.com/photo-1600566753376-12c8ab7fb75b?w=700&auto=format&fit=crop&q=80" alt="Journal article 3">
+              <span class="journal-tag">Lifestyle</span>
+            </div>
+            <div class="journal-body">
+              <span class="journal-date">July 2026 • 6 min read</span>
+              <h3 class="journal-title">Designing For Solitude: The Psychology of High-Altitude Living</h3>
+              <p class="journal-summary">Why top founders and creators are choosing Vail and St. Moritz over congested urban capitals.</p>
+            </div>
+          </article>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- TRUST & GLOBAL PARTNERS -->
+    <section class="partners-section">
+      <div class="section-container">
+        <p class="partners-label">GLOBALLY RECOGNIZED BY LUXURY & ARCHITECTURE INSTITUTIONS</p>
+        <div class="partners-marquee">
+          <div class="partner-item">ARCHITECTURAL DIGEST</div>
+          <div class="partner-item">FORBES GLOBAL PROPERTIES</div>
+          <div class="partner-item">ROBB REPORT</div>
+          <div class="partner-item">WALL STREET JOURNAL</div>
+          <div class="partner-item">DEZEEN</div>
+          <div class="partner-item">FINANCIAL TIMES</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA BANNER SECTION -->
+    <section class="cta-banner-section">
+      <div class="section-container">
+        <div class="cta-banner-card">
+          <div class="cta-banner-content">
+            <span class="banner-badge">PRIVATE CLIENT DESK</span>
+            <h2 class="banner-heading">Ready to step into your next sanctuary?</h2>
+            <p class="banner-text">Schedule a confidential consultation with one of our principal architectural advisors today.</p>
+            <div class="banner-btns">
+              <button class="btn-banner-primary" id="bannerBookBtn">
+                <span>Schedule Private Tour</span>
+                <i data-lucide="calendar"></i>
+              </button>
+              <button class="btn-banner-secondary" id="bannerCallBtn">
+                <span>Call +1 (800) ZENITH</span>
+                <i data-lucide="phone"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="section-container">
+      <div class="footer-grid">
+        
+        <div class="footer-brand-col">
+          <a href="#" class="brand-logo footer-logo">
+            <div class="brand-emblem">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="12 2 2 7 12 12 22 7 12 2"/>
+                <polyline points="2 17 12 22 22 17"/>
+                <polyline points="2 12 12 17 22 12"/>
+              </svg>
+            </div>
+            <div class="brand-text">
+              <span class="brand-title">ZENITH</span>
+              <span class="brand-subtitle">REALTY</span>
+            </div>
+          </a>
+          <p class="footer-tagline">
+            Bridging architectural brilliance, nature, and modern luxury living worldwide.
+          </p>
+          <div class="footer-social-links">
+            <a href="#" aria-label="Instagram"><i data-lucide="instagram"></i></a>
+            <a href="#" aria-label="LinkedIn"><i data-lucide="linkedin"></i></a>
+            <a href="#" aria-label="YouTube"><i data-lucide="youtube"></i></a>
+            <a href="#" aria-label="Twitter"><i data-lucide="twitter"></i></a>
+          </div>
+        </div>
+
+        <div class="footer-links-col">
+          <h4 class="footer-heading">Portfolios</h4>
+          <ul class="footer-links">
+            <li><a href="#properties">Malibu Estates</a></li>
+            <li><a href="#properties">Caribbean Sanctuaries</a></li>
+            <li><a href="#properties">Colorado Alpine Pavilions</a></li>
+            <li><a href="#properties">Beverly Hills Modern</a></li>
+            <li><a href="#exclusive">Off-Market Vault</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-links-col">
+          <h4 class="footer-heading">Advisory</h4>
+          <ul class="footer-links">
+            <li><a href="#mortgage">Mortgage Intelligence</a></li>
+            <li><a href="#exclusive">Private Representation</a></li>
+            <li><a href="#exclusive">Spatial Blueprints</a></li>
+            <li><a href="#exclusive">Tax & Sovereign Advisory</a></li>
+            <li><a href="#careers">Join as Advisor</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-links-col">
+          <h4 class="footer-heading">Newsletter</h4>
+          <p class="footer-sub-text">Receive confidential previews of newly vetted architectural listings.</p>
+          <form class="newsletter-form" id="newsletterForm" onsubmit="handleNewsletterSubmit(event)">
+            <input type="email" placeholder="Enter your private email" required class="newsletter-input" id="newsletterEmail">
+            <button type="submit" class="newsletter-btn" aria-label="Subscribe">
+              <i data-lucide="arrow-right"></i>
+            </button>
+          </form>
+          <span class="footer-disclaimer">Zero spam. Encrypted and strictly confidential.</span>
+        </div>
+
+      </div>
+
+      <div class="footer-bottom-row">
+        <p>© 2026 Zenith Realty Inc. All rights reserved. Equal Housing Opportunity.</p>
+        <div class="footer-legal-links">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Service</a>
+          <a href="#">Cookie Preferences</a>
+          <a href="#">Licenses</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- MODAL: BOOK A CALL / SCHEDULE TOUR -->
+  <div class="modal-backdrop" id="bookModalBackdrop">
+    <div class="modal-card">
+      <button class="modal-close-btn" id="closeBookModal" aria-label="Close modal">
+        <i data-lucide="x"></i>
+      </button>
+
+      <div class="modal-header">
+        <span class="editorial-eyebrow">CONFIDENTIAL ADVISORY</span>
+        <h3 class="modal-title">Book a Private Consultation</h3>
+        <p class="modal-desc">Connect directly with a Senior Architectural Director for an exclusive preview or acquisition consultation.</p>
+      </div>
+
+      <form class="modal-form" id="bookConsultForm" onsubmit="handleConsultSubmit(event)">
+        <div class="form-row">
+          <div class="form-field">
+            <label>Full Name *</label>
+            <input type="text" placeholder="e.g. Eleanor Vance" required class="modal-input" id="consultName">
+          </div>
+          <div class="form-field">
+            <label>Email Address *</label>
+            <input type="email" placeholder="eleanor@domain.com" required class="modal-input" id="consultEmail">
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-field">
+            <label>Phone / WhatsApp</label>
+            <input type="tel" placeholder="+1 (555) 019-2834" class="modal-input" id="consultPhone">
+          </div>
+          <div class="form-field">
+            <label>Target Residence</label>
+            <select class="modal-input" id="consultProperty">
+              <option value="Aether Heights">Aether Heights ($345,000 - Malibu)</option>
+              <option value="Azure Sanctuary">Azure Sanctuary ($225,000 - Bahamas)</option>
+              <option value="Summit Pavilion">Summit Pavilion ($510,000 - Vail)</option>
+              <option value="Lumina Pavilion">The Lumina Pavilion (Exclusive)</option>
+              <option value="General Consultation">General Portfolio Inquiries</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-field">
+          <label>Preferred Date & Time</label>
+          <input type="datetime-local" class="modal-input" id="consultDate">
+        </div>
+
+        <div class="form-field">
+          <label>Private Notes / Specific Requirements</label>
+          <textarea rows="3" placeholder="Tell us about your timeline, architectural preferences, or privacy parameters..." class="modal-input" id="consultNotes"></textarea>
+        </div>
+
+        <button type="submit" class="btn-primary w-full mt-2">
+          <span>Confirm Private Appointment</span>
+          <i data-lucide="check"></i>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: PROPERTY QUICK VIEW -->
+  <div class="modal-backdrop" id="propertyModalBackdrop">
+    <div class="modal-card property-detail-modal">
+      <button class="modal-close-btn" id="closePropertyModal" aria-label="Close modal">
+        <i data-lucide="x"></i>
+      </button>
+
+      <div class="property-modal-grid">
+        <div class="prop-modal-media">
+          <img src="" alt="Property Visual" id="modalPropImg" class="prop-modal-main-img">
+          <div class="modal-media-badge" id="modalPropBadge">Exclusive</div>
+        </div>
+
+        <div class="prop-modal-details">
+          <span class="editorial-eyebrow" id="modalPropLocation">USA/California/Malibu</span>
+          <h2 class="prop-modal-title" id="modalPropTitle">Aether Heights</h2>
+          <div class="prop-modal-price" id="modalPropPrice">$345,000</div>
+
+          <div class="prop-modal-specs-grid" id="modalPropSpecs">
+            <!-- Dynamic specs injected here -->
+          </div>
+
+          <p class="prop-modal-description" id="modalPropDesc">
+            Crafted with monolithic architectural concrete, floor-to-ceiling acoustic glass, and biophilic landscaped courtyards. Offering unmatched privacy, panoramic ocean views, and intelligent climate control.
+          </p>
+
+          <div class="prop-modal-amenities">
+            <h4>Key Architectural Highlights</h4>
+            <div class="amenities-tags" id="modalPropAmenities">
+              <span><i data-lucide="sun"></i> Solar Biophilic Roof</span>
+              <span><i data-lucide="shield"></i> 24/7 Security Enclave</span>
+              <span><i data-lucide="car"></i> EV Subterranean Garage</span>
+              <span><i data-lucide="waves"></i> Heated Infinity Pool</span>
+            </div>
+          </div>
+
+          <div class="prop-modal-actions">
+            <button class="btn-primary" id="modalBookTourBtn">
+              <i data-lucide="calendar"></i>
+              <span>Schedule Viewing</span>
+            </button>
+            <button class="btn-outline" id="modalSaveBtn" onclick="handleModalFavorite()">
+              <i data-lucide="heart" id="modalFavIcon"></i>
+              <span>Save Sanctuary</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: POST A PROPERTY -->
+  <div class="modal-backdrop" id="postModalBackdrop">
+    <div class="modal-card">
+      <button class="modal-close-btn" id="closePostModal" aria-label="Close modal">
+        <i data-lucide="x"></i>
+      </button>
+
+      <div class="modal-header">
+        <span class="editorial-eyebrow">ASSET ONBOARDING</span>
+        <h3 class="modal-title">Post Your Prime Property</h3>
+        <p class="modal-desc">List your luxury estate with Zenith Realty's global high-net-worth distribution network.</p>
+      </div>
+
+      <form class="modal-form" id="postPropertyForm" onsubmit="handlePostPropertySubmit(event)">
+        <div class="form-row">
+          <div class="form-field">
+            <label>Estate Title *</label>
+            <input type="text" placeholder="e.g. Villa Solstice" required class="modal-input">
+          </div>
+          <div class="form-field">
+            <label>Target Valuation ($) *</label>
+            <input type="number" placeholder="500000" required class="modal-input">
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-field">
+            <label>Location / City *</label>
+            <input type="text" placeholder="e.g. Aspen, Colorado" required class="modal-input">
+          </div>
+          <div class="form-field">
+            <label>Property Category</label>
+            <select class="modal-input">
+              <option>Modern Villa</option>
+              <option>Coastal Sanctuary</option>
+              <option>Alpine Pavilion</option>
+              <option>Sky Penthouse</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-field">
+            <label>Living Area (m²)</label>
+            <input type="number" placeholder="350" class="modal-input">
+          </div>
+          <div class="form-field">
+            <label>Bedrooms / Bathrooms</label>
+            <input type="text" placeholder="4 beds, 3 baths" class="modal-input">
+          </div>
+        </div>
+
+        <div class="form-field">
+          <label>Owner / Representative Contact *</label>
+          <input type="email" placeholder="contact@estateowner.com" required class="modal-input">
+        </div>
+
+        <button type="submit" class="btn-primary w-full mt-2">
+          <span>Submit for Curation Review</span>
+          <i data-lucide="arrow-right"></i>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- SAVED PROPERTIES DRAWER -->
+  <div class="saved-drawer-backdrop" id="savedDrawerBackdrop">
+    <div class="saved-drawer">
+      <div class="saved-drawer-header">
+        <div class="saved-title-wrap">
+          <i data-lucide="bookmark"></i>
+          <h3>Saved Sanctuaries</h3>
+        </div>
+        <button class="drawer-close-btn" id="closeSavedDrawer" aria-label="Close saved drawer">
+          <i data-lucide="x"></i>
+        </button>
+      </div>
+
+      <div class="saved-drawer-body" id="savedPropertiesList">
+        <!-- Injected dynamically -->
+      </div>
+
+      <div class="saved-drawer-footer">
+        <button class="btn-primary w-full" id="inquireSavedBtn">
+          <span>Inquire All Saved Properties</span>
+          <i data-lucide="send"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
